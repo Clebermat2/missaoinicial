@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BB Gestão Ágil! - Desafio Interativo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+        }
+        .mission-card {
+            background-color: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            transition: all 0.3s ease-in-out;
+        }
+        .option-btn {
+            transition: all 0.2s ease-in-out;
+            border: 2px solid #e5e7eb;
+        }
+        .option-btn:hover {
+            transform: translateY(-2px);
+            border-color: #fcd34d; /* Amarelo BB */
+        }
+        .option-btn.selected {
+            border-color: #003781; /* Azul BB */
+            background-color: #e0e8f9;
+        }
+        .feedback-container {
+            margin-top: 1rem;
+        }
+        .feedback-correct {
+            background-color: #dcfce7 !important;
+            border-color: #22c55e !important;
+        }
+        .feedback-incorrect {
+            background-color: #fee2e2 !important;
+            border-color: #ef4444 !important;
+        }
+        .feedback-text {
+            font-size: 0.875rem;
+            padding: 8px 12px;
+            border-left-width: 4px;
+            margin-top: 4px;
+        }
+        #results-section {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <main class="w-full max-w-3xl mx-auto">
+        <!-- Seção de Introdução -->
+        <div id="intro-section" class="mission-card p-6 md:p-8 text-center">
+            <div class="flex justify-center mb-4">
+                <!-- Ícone do Mascote DINDIN (Porquinho) -->
+                 <svg class="h-16 w-16 text-pink-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M11.25 5.336C12.033 4.5 13.174 4 14.25 4c2.485 0 4.5 2.015 4.5 4.5c0 1.21-.478 2.324-1.255 3.164c.224-.04.453-.073.688-.101c.33-.041.663-.076.998-.105c.99-.087 1.965-.292 2.872-.626c.454-.168.92-.388 1.353-.668c.63-.411.942-1.156.74-1.844c-.203-.688-.87-1.148-1.576-1.148H21c-1.105 0-2-.895-2-2s.895-2 2-2h.75c.688 0 1.356.202 1.844.74c.688.528.949 1.405.668 2.22c-.482 1.404-1.378 2.623-2.624 3.533c-.28.204-.57.398-.87.574c-.93.54-1.94.92-3.024 1.12v.003c.004.015.006.03.009.045c.025.129.04.26.04.392c0 .48-.113.93-.314 1.343c-.202.413-.48.786-.82 1.102c-1.123 1.045-2.572 1.62-4.091 1.62c-1.519 0-2.968-.575-4.09-1.62c-.34-.316-.618-.7-.82-1.102c-.201-.413-.314-.863-.314-1.343c0-.132.015-.263.04-.392c.003-.015.005-.03.009-.045v-.003c-1.085-.2-2.095-.58-3.025-1.12c-.3-.176-.59-.37-.87-.574C1.378 12.873.482 11.654 0 10.25c-.28-..815-.02-1.696.668-2.22c.488-.538 1.156-.74 1.844-.74H3c1.105 0 2 .895 2 2s-.895 2-2 2h-.076c-.705 0-1.373.46-1.576 1.148c-.202.688.11 1.433.74 1.844c.433.28.898.5 1.353.668c.907.334 1.882.539 2.872.626c.335.029.668.064.998.105c.235.028.464.06.688.101C8.722 11.824 8.25 10.71 8.25 9.5c0-2.485 2.015-4.5 4.5-4.5c1.076 0 2.217.45 3.033 1.286c.055-.4.168-.787.336-1.15Z" />
+                 </svg>
+            </div>
+            <h1 class="text-3xl font-bold text-[#003781]">BB Gestão Ágil!</h1>
+            <h2 class="text-xl font-semibold text-gray-700 mt-2">Desafio Interativo</h2>
+            <p class="text-gray-600 mt-4">Olá! Sou o DINDIN. Teste seus conhecimentos com feedback instantâneo a cada questão. Vamos começar?</p>
+            <button id="start-quiz-btn" class="mt-6 bg-[#ffc107] text-[#003781] font-bold py-3 px-8 rounded-full hover:bg-[#fcd34d] transition-transform transform hover:scale-105">
+                Iniciar Desafio
+            </button>
+        </div>
+
+        <!-- Seção do Quiz -->
+        <div id="quiz-section" class="hidden">
+            <!-- As questões e o feedback serão inseridos aqui pelo JavaScript -->
+        </div>
+
+        <!-- Seção de Resultados -->
+        <div id="results-section" class="hidden mission-card p-6 md:p-8 text-center mb-6">
+            <h2 class="text-2xl font-bold text-green-600">Parabéns por cumprir o desafio!</h2>
+            <p class="text-gray-700 mt-2">Veja seu desempenho final:</p>
+            <div id="score" class="text-5xl font-bold text-[#003781] my-4"></div>
+            <div class="flex justify-center my-6">
+                <svg class="h-24 w-24 text-yellow-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M16.403 12.652a3 3 0 00-2.824-2.824l-1.12-1.12a3 3 0 00-4.242 0L7.1 9.828a3 3 0 00-2.824 2.824l-1.12 1.12a3 3 0 000 4.242l1.12 1.12a3 3 0 002.824 2.824l1.12 1.12a3 3 0 004.242 0l1.12-1.12a3 3 0 002.824-2.824l1.12-1.12a3 3 0 000-4.242l-1.12-1.12zM8.47 14.33a.75.75 0 00-1.06 1.06l1.591 1.59a.75.75 0 001.06 0l3.182-3.182a.75.75 0 00-1.06-1.06L9 14.94l-.53-.53z" clip-rule="evenodd" />
+                </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-gray-800">Você está no caminho certo para dominar a gestão de recursos!</h3>
+            <button id="restart-btn" class="mt-8 bg-[#ffc107] text-[#003781] font-bold py-3 px-8 rounded-full hover:bg-[#fcd34d] transition-transform transform hover:scale-105">Tentar Novamente</button>
+        </div>
+        
+    </main>
+
+    <script>
+        // --- Dados do Quiz ---
+        const quizData = [
+            {
+                question: "Um gestor estadual precisa autorizar múltiplos usuários para consulta e prestação de contas no BB Gestão Ágil. Quem deve realizar o cadastro inicial desses usuários?",
+                options: [
+                    { text: "Qualquer usuário com chave J.", feedback: "Incorreto. A Chave J dá acesso ao sistema, mas apenas o perfil de Administrador de Segurança pode gerenciar outros usuários." },
+                    { text: "O Administrador de Segurança do sistema.", feedback: "Correto! Este perfil é o responsável por gerenciar, autorizar e definir as permissões dos demais usuários na plataforma." },
+                    { text: "O FNDE diretamente.", feedback: "Incorreto. A gestão de usuários é descentralizada e de responsabilidade da própria entidade ou município." },
+                    { text: "O Tribunal de Contas da União.", feedback: "Incorreto. O TCU é um órgão de controle e fiscalização, não um operador do sistema." }
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "Uma UEx com 45 alunos matriculados é classificada como que tipo de entidade no contexto do PDDE?",
+                options: [
+                    { text: "Entidade Mantenedora (EM).", feedback: "Incorreto. A Entidade Mantenedora é a instituição à qual a escola pode ser vinculada, como uma prefeitura ou secretaria." },
+                    { text: "Entidade Executora (EEx).", feedback: "Incorreto. A EEx (como uma prefeitura) recebe os recursos e os repassa para as escolas (UEx) que não possuem CNPJ próprio." },
+                    { text: "Unidade Executora Própria (UEx).", feedback: "Correto! A UEx é a própria escola (ou sua associação de pais e mestres) que executa os recursos do PDDE." },
+                    { text: "Órgão Repassador.", feedback: "Incorreto. O órgão repassador é o FNDE, que transfere os recursos para as entidades." }
+                ],
+                correctAnswer: 2
+            },
+            {
+                question: "Um gestor descobriu que o BB Gestão Ágil fornece consulta automática de NFe. Para isso, ele deve:",
+                options: [
+                    { text: "Enviar email ao FNDE.", feedback: "Incorreto. Esta é uma funcionalidade automática do sistema e não depende de uma solicitação externa." },
+                    { text: "Inserir a chave de acesso da nota fiscal no sistema.", feedback: "Correto! A chave de acesso de 44 dígitos é o identificador único que permite ao sistema buscar e validar a NFe." },
+                    { text: "Registrar manualmente cada despesa.", feedback: "Incorreto. O registro manual é uma opção para outros tipos de documentos, mas para NFe, a consulta automática é a via principal." },
+                    { text: "Solicitar relatório ao Banco do Brasil.", feedback: "Incorreto. A funcionalidade está disponível diretamente na interface do BB Gestão Ágil para o próprio gestor." }
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "Qual é o principal objetivo do BB Gestão Ágil conforme a Resolução CD/FNDE nº 7/2024?",
+                options: [
+                    { text: "Reduzir a quantidade de usuários.", feedback: "Incorreto. O objetivo não é limitar o acesso, mas sim otimizá-lo para os gestores responsáveis." },
+                    { text: "Facilitar a gestão e prestação de contas dos recursos públicos.", feedback: "Correto! O sistema foi criado para otimizar e dar transparência ao processo de gestão, tornando-o mais ágil e integrado." },
+                    { text: "Substituir completamente o SIGPC.", feedback: "Incorreto. O BB Gestão Ágil é a ferramenta para lançamentos, mas o SIGPC ainda é utilizado pela EEx para consolidar a prestação de contas." },
+                    { text: "Controlar a merenda escolar.", feedback: "Incorreto. O sistema abrange o PDDE e suas Ações Integradas, sendo uma ferramenta de gestão financeira, não de controle de cardápio." }
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "A EEx precisa consolidar prestações de contas de várias UEx. Além do BB Gestão Ágil, qual outro sistema ela deve utilizar?",
+                options: [
+                    { text: "Portal do FNDE.", feedback: "Incorreto. O Portal do FNDE oferece informações, mas a consolidação ocorre em um sistema específico." },
+                    { text: "SIGPC para o Demonstrativo Consolidado.", feedback: "Correto! O SIGPC (Contas Online) continua sendo a plataforma onde a EEx consolida os dados e envia ao FNDE." },
+                    { text: "Sistema de Controle Interno Municipal.", feedback: "Incorreto. O controle interno é uma instância de fiscalização, não o sistema para consolidar e enviar os dados." },
+                    { text: "Planilhas compartilhadas.", feedback: "Incorreto. Planilhas não são o meio oficial para o envio consolidado ao FNDE." }
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "A segurança bancária oferecida pelo BB Gestão Ágil garante:",
+                options: [
+                    { text: "Apenas criptografia de e-mails.", feedback: "Incorreto. A segurança é muito mais ampla, envolvendo todo o ambiente transacional." },
+                    { text: "Confidencialidade e integridade dos dados financeiros.", feedback: "Correto! Como uma plataforma bancária, ela segue rígidos protocolos para garantir que os dados sejam sigilosos e não possam ser alterados indevidamente." },
+                    { text: "Registro manual de senhas.", feedback: "Incorreto. O sistema utiliza métodos seguros de autenticação, e não o registro manual de senhas." },
+                    { text: "Uso de biometria obrigatória.", feedback: "Incorreto. A biometria é uma opção de segurança, mas não é a única ou obrigatória para todos os acessos." }
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "Qual documento é recomendado para consulta detalhada sobre acesso e prestação de contas no BB Gestão Ágil?",
+                options: [
+                    { text: "Manual do SIGPC.", feedback: "Incorreto. O manual do SIGPC trata do sistema de consolidação, não da ferramenta de lançamentos do dia a dia." },
+                    { text: "Manual do BB Gestão Ágil PDDE – Ações Integradas.", feedback: "Correto! Este é o documento oficial e mais específico, que detalha todos os procedimentos da nova ferramenta." },
+                    { text: "Portaria do PNAE.", feedback: "Incorreto. A portaria do PNAE rege o programa de alimentação, mas não o uso detalhado do sistema de gestão." },
+                    { text: "Constituição Federal.", feedback: "Incorreto. A Constituição estabelece princípios gerais da administração pública, mas não os detalhes operacionais de um sistema." }
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "Quem deve conceder perfis de consulta, prestação de contas e finanças aos usuários do BB Gestão Ágil?",
+                options: [
+                    { text: "FNDE central.", feedback: "Incorreto. A gestão de perfis é uma atribuição local, de responsabilidade da entidade." },
+                    { text: "Administrador de Segurança do BB Digital.", feedback: "Correto! Este perfil, dentro da própria entidade, é quem tem a permissão para atribuir os diferentes níveis de acesso aos outros usuários." },
+                    { text: "TCU.", feedback: "Incorreto. O TCU fiscaliza, mas não opera a gestão de usuários dos sistemas do executivo." },
+                    { text: "EM ou UEx diretamente.", feedback: "Incorreto. Embora a responsabilidade seja da EM ou UEx, a ação é executada através do perfil específico de 'Administrador de Segurança'." }
+                ],
+                correctAnswer: 1
+            },
+            {
+                question: "A Portaria nº 548/2024 trata de:",
+                options: [
+                    { text: "Categorias de despesas do PDDE na solução BB Gestão Ágil.", feedback: "Correto! Esta portaria é fundamental, pois define como as despesas devem ser classificadas dentro do novo sistema." },
+                    { text: "Prazos de inscrição em cursos.", feedback: "Incorreto. Prazos de cursos são divulgados em outros comunicados e não são objeto desta portaria." },
+                    { text: "Design gráfico do portal.", feedback: "Incorreto. Aspectos de design não são definidos por portarias." },
+                    { text: "Política de recursos humanos.", feedback: "Incorreto. A portaria foca na execução financeira, não na gestão de pessoas." }
+                ],
+                correctAnswer: 0
+            }
+        ];
+
+        // --- Elementos do DOM ---
+        const introSection = document.getElementById('intro-section');
+        const quizSection = document.getElementById('quiz-section');
+        const resultsSection = document.getElementById('results-section');
+        const startQuizBtn = document.getElementById('start-quiz-btn');
+        const scoreElement = document.getElementById('score');
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let selectedAnswerIndex = null;
+
+        // --- Funções ---
+        function initializeApp() {
+            introSection.classList.remove('hidden');
+            quizSection.classList.add('hidden');
+            resultsSection.classList.add('hidden');
+            startQuizBtn.addEventListener('click', startQuiz);
+        }
+
+        function startQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            selectedAnswerIndex = null;
+            introSection.classList.add('hidden');
+            resultsSection.classList.add('hidden');
+            quizSection.classList.remove('hidden');
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const questionData = quizData[currentQuestionIndex];
+            selectedAnswerIndex = null;
+
+            let optionsHtml = '';
+            questionData.options.forEach((option, index) => {
+                optionsHtml += `
+                    <button class="option-btn w-full text-left p-4 mt-3 bg-gray-100 rounded-lg" data-option-index="${index}">
+                        <span class="font-semibold">${String.fromCharCode(65 + index)}.</span> ${option.text}
+                    </button>
+                `;
+            });
+
+            quizSection.innerHTML = `
+                <div class="mission-card p-6 md:p-8">
+                    <div class="text-sm font-semibold text-gray-500 mb-2">Questão ${currentQuestionIndex + 1} de ${quizData.length}</div>
+                    <h3 class="text-xl font-semibold text-gray-800">${questionData.question}</h3>
+                    <div id="options-container" class="mt-4">${optionsHtml}</div>
+                    <div id="feedback-container" class="hidden"></div>
+                    <div class="flex justify-end items-center mt-6">
+                        <button id="action-btn" class="bg-[#003781] text-white font-bold py-2 px-6 rounded-full hover:bg-[#002b66]" disabled>
+                            Verificar
+                        </button>
+                    </div>
+                </div>
+            `;
+            attachOptionListeners();
+        }
+        
+        function attachOptionListeners() {
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.addEventListener('click', handleOptionSelect);
+            });
+            document.getElementById('action-btn').addEventListener('click', handleActionClick);
+        }
+
+        function handleOptionSelect(event) {
+            document.querySelectorAll('.option-btn').forEach(btn => btn.classList.remove('selected'));
+            event.currentTarget.classList.add('selected');
+            selectedAnswerIndex = parseInt(event.currentTarget.dataset.optionIndex);
+            document.getElementById('action-btn').disabled = false;
+        }
+
+        function handleActionClick() {
+            const actionBtn = document.getElementById('action-btn');
+            if (actionBtn.textContent === 'Verificar') {
+                showFeedback();
+            } else {
+                moveToNextQuestion();
+            }
+        }
+        
+        function showFeedback() {
+            const questionData = quizData[currentQuestionIndex];
+            const isCorrect = selectedAnswerIndex === questionData.correctAnswer;
+            if (isCorrect) {
+                score++;
+            }
+
+            let feedbackHtml = '';
+            questionData.options.forEach((option, index) => {
+                let feedbackClass = '';
+                let borderColor = 'border-gray-300';
+                
+                if (index === questionData.correctAnswer) {
+                    feedbackClass = 'feedback-correct';
+                    borderColor = 'border-green-500';
+                } else if (index === selectedAnswerIndex) {
+                    feedbackClass = 'feedback-incorrect';
+                    borderColor = 'border-red-500';
+                }
+                
+                feedbackHtml += `
+                    <div class="p-3 mt-2 rounded-lg ${feedbackClass}">
+                        <p><strong>${String.fromCharCode(65 + index)}.</strong> ${option.text}</p>
+                        <div class="feedback-text ${borderColor}">${option.feedback}</div>
+                    </div>
+                `;
+            });
+
+            document.getElementById('options-container').classList.add('hidden');
+            const feedbackContainer = document.getElementById('feedback-container');
+            feedbackContainer.innerHTML = feedbackHtml;
+            feedbackContainer.classList.remove('hidden');
+
+            const actionBtn = document.getElementById('action-btn');
+            actionBtn.textContent = currentQuestionIndex === quizData.length - 1 ? 'Finalizar Desafio' : 'Próxima Questão';
+        }
+
+        function moveToNextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizData.length) {
+                renderQuestion();
+            } else {
+                showFinalResults();
+            }
+        }
+
+        function showFinalResults() {
+            quizSection.classList.add('hidden');
+            resultsSection.classList.remove('hidden');
+            scoreElement.textContent = `${score} / ${quizData.length}`;
+            document.getElementById('restart-btn').addEventListener('click', initializeApp);
+        }
+
+        // --- Ponto de Entrada ---
+        initializeApp();
+
+    </script>
+</body>
+</html>
